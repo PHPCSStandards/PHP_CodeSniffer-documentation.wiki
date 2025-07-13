@@ -12,7 +12,7 @@ PHP_CodeSniffer is an essential development tool that ensures your code remains 
 
 A coding standard in PHP_CodeSniffer is a collection of sniff files. Each sniff file checks one part of the coding standard only. Each sniff can yield multiple error codes, a different one for each aspect of the code which was checked and found non-compliant.
 
-Multiple coding standards can be used within PHP_CodeSniffer so that the one installation can be used across multiple projects.
+Multiple coding standards can be used within PHP_CodeSniffer so that the one installation can be used across multiple projects.  
 As of PHP_CodeSniffer 4.0.0, the default coding standard used by PHP_CodeSniffer is the PSR12 coding standard (previously, this was the PEAR standard).
 
 ## Example
@@ -45,7 +45,7 @@ FOUND 10 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 3 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 --------------------------------------------------------------------------------
 
-Time: 24ms; Memory: 6MB
+Time: 29ms; Memory: 6MB
 
 ```
 
@@ -85,6 +85,6 @@ FOUND 10 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 3 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 --------------------------------------------------------------------------------
 
-Time: 23ms; Memory: 6MB
+Time: 22ms; Memory: 6MB
 
 ```
