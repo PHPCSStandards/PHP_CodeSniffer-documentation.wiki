@@ -6,28 +6,35 @@ Submit a PR to that repository updating the relevant file in the `/wiki/` subdir
 
 ## Table of contents
 
-* [Setting the default coding standard](#setting-the-default-coding-standard)
-* [Setting the default report format](#setting-the-default-report-format)
-* [Hiding warnings by default](#hiding-warnings-by-default)
-* [Showing progress by default](#showing-progress-by-default)
-* [Using colors in output by default](#using-colors-in-output-by-default)
-* [Changing the default severity levels](#changing-the-default-severity-levels)
-* [Setting the default report width](#setting-the-default-report-width)
-* [Setting the default encoding](#setting-the-default-encoding)
-* [Setting the default tab width](#setting-the-default-tab-width)
-* [Setting the installed standard paths](#setting-the-installed-standard-paths)
-* [Setting the PHP version](#setting-the-php-version)
-* [Ignoring errors when generating the exit code](#ignoring-errors-when-generating-the-exit-code)
-* [Ignoring warnings when generating the exit code](#ignoring-warnings-when-generating-the-exit-code)
-* [Ignoring non-auto-fixable issues when generating the exit code (PHP_CodeSniffer >= 4.0.0)](#ignoring-non-auto-fixable-issues-when-generating-the-exit-code-php_codesniffer--400)
-* Setting tool paths
-    * [CSSLint](#setting-the-path-to-csslint)
-    * [Google Closure Linter](#setting-the-path-to-the-google-closure-linter)
-    * [PHP](#setting-the-path-to-php)
-    * [JSHint](#setting-the-path-to-jshint)
-    * [JSLint](#setting-the-path-to-jslint)
-    * [JavaScript Lint](#setting-the-path-to-javascript-lint)
-    * [Zend Code Analyzer](#setting-the-path-to-the-zend-code-analyzer)
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Setting the default coding standard](#setting-the-default-coding-standard)
+- [Setting the default report format](#setting-the-default-report-format)
+- [Hiding warnings by default](#hiding-warnings-by-default)
+- [Showing progress by default](#showing-progress-by-default)
+- [Using colors in output by default](#using-colors-in-output-by-default)
+- [Changing the default severity levels](#changing-the-default-severity-levels)
+- [Setting the default report width](#setting-the-default-report-width)
+- [Setting the default encoding](#setting-the-default-encoding)
+- [Setting the default tab width](#setting-the-default-tab-width)
+- [Setting the installed standard paths](#setting-the-installed-standard-paths)
+- [Setting the PHP version](#setting-the-php-version)
+- [Ignoring errors when generating the exit code](#ignoring-errors-when-generating-the-exit-code)
+- [Ignoring warnings when generating the exit code](#ignoring-warnings-when-generating-the-exit-code)
+- [Ignoring non-auto-fixable issues when generating the exit code (PHP_CodeSniffer >= 4.0.0)](#ignoring-non-auto-fixable-issues-when-generating-the-exit-code-php_codesniffer--400)
+- [Generic Coding Standard Configuration Options](#generic-coding-standard-configuration-options)
+  - [Setting the path to CSSLint](#setting-the-path-to-csslint)
+  - [Setting the path to the Google Closure Linter](#setting-the-path-to-the-google-closure-linter)
+  - [Setting the path to PHP](#setting-the-path-to-php)
+  - [Setting the path to JSHint](#setting-the-path-to-jshint)
+- [Squiz Coding Standard Configuration Options](#squiz-coding-standard-configuration-options)
+  - [Setting the path to JSLint](#setting-the-path-to-jslint)
+  - [Setting the path to JavaScript Lint](#setting-the-path-to-javascript-lint)
+- [Zend Coding Standard Configuration Options](#zend-coding-standard-configuration-options)
+  - [Setting the path to the Zend Code Analyzer](#setting-the-path-to-the-zend-code-analyzer)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ***
 
@@ -244,8 +251,8 @@ $ phpcs --config-set ignore_warnings_on_exit 1
 
 ## Ignoring non-auto-fixable issues when generating the exit code (PHP_CodeSniffer >= 4.0.0)
 
-By default, PHP_CodeSniffer will exit with a non-zero code if any errors or warnings are found, whethere these are auto-fixable or not.
-If you want to display non-autofixable errors and warnings to the user, but still return with a zero exit code if non-auto-fixable issues are found, you can set the `ignore_non_auto_fixable_on_exit` configuration option.
+By default, PHP_CodeSniffer will exit with a non-zero code if any errors or warnings are found, whether these are auto-fixable or not.
+If you want to display non-auto-fixable errors and warnings to the user, but still return with a zero exit code if non-auto-fixable issues are found, you can set the `ignore_non_auto_fixable_on_exit` configuration option.
 This option is typically used by automated build tools so that a `phpcbf` run can exit with `0` if it fixed all fixable issues, but there are still some non-auto-fixable issues remaining.
 
 ```bash
@@ -289,7 +296,7 @@ The `Generic.Debug.JSHint` sniff will check each JavaScript file using [JSHint](
 $ phpcs --config-set jshint_path /path/to/jshint.js
 ```
 
-As JSHint is just JavaScript code, you may also need to install [Rhino](http://www.mozilla.org/rhino/) to be able to execute it. Use the `rhino_path` configuration option to tell the JSHint sniff where to find the tool.
+As JSHint is just JavaScript code, you may also need to install [Rhino](https://rhino.github.io/) to be able to execute it. Use the `rhino_path` configuration option to tell the JSHint sniff where to find the tool.
 
 ```bash
 $ phpcs --config-set rhino_path /path/to/rhino
@@ -308,7 +315,7 @@ The `Squiz.Debug.JSLint` sniff will check each JavaScript file using [JSLint](ht
 $ phpcs --config-set jslint_path /path/to/jslint.js
 ```
 
-As JSLint is just JavaScript code, you may also need to install [Rhino](https://developer.mozilla.org/en-US/docs/Rhino) to be able to execute it. Use the `rhino_path` configuration option to tell the JSLint sniff where to find the tool.
+As JSLint is just JavaScript code, you may also need to install [Rhino](https://rhino.github.io/) to be able to execute it. Use the `rhino_path` configuration option to tell the JSLint sniff where to find the tool.
 
 ```bash
 $ phpcs --config-set rhino_path /path/to/rhino

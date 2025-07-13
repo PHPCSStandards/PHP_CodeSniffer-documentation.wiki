@@ -4,76 +4,81 @@ This wiki is updated from the https://github.com/PHPCSStandards/PHP_CodeSniffer-
 Submit a PR to that repository updating the relevant file in the `/wiki/` subdirectory instead.
 -->
 
-The behaviour of some sniffs can be changed by setting certain sniff properties in your ruleset.xml file. This page lists the sniff properties that are available for customisation. For properties that were added after ruleset support was introduced in version 1.3.0, the first stable version that made the property available is listed.
+The behaviour of some sniffs can be changed by setting certain sniff properties in your `ruleset.xml` file. This page lists the sniff properties that are available for customisation. For properties that were added after ruleset support was introduced in version 1.3.0, the first stable version that made the property available is listed.
 
-For more information about changing sniff behaviour by customising your ruleset, see the [[Annotated ruleset]].
+For more information about changing sniff behaviour by customising your ruleset, see the [Annotated ruleset](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Annotated-Ruleset).
 
 ## Table of contents
 
-* [Generic Sniffs](#generic-sniffs)
-    * [Generic.Arrays.ArrayIndent](#genericarraysarrayindent)
-    * [Generic.CodeAnalysis.UnusedFunctionParameter](#genericcodeanalysisunusedfunctionparameter)
-    * [Generic.ControlStructures.InlineControlStructure](#genericcontrolstructuresinlinecontrolstructure)
-    * [Generic.Debug.ClosureLinter](#genericdebugclosurelinter)
-    * [Generic.Debug.ESLint](#genericdebugeslint)
-    * [Generic.Files.LineEndings](#genericfileslineendings)
-    * [Generic.Files.LineLength](#genericfileslinelength)
-    * [Generic.Formatting.MultipleStatementAlignment](#genericformattingmultiplestatementalignment)
-    * [Generic.Formatting.SpaceAfterCast](#genericformattingspaceaftercast)
-    * [Generic.Formatting.SpaceAfterNot](#genericformattingspaceafternot)
-    * [Generic.Functions.OpeningFunctionBraceBsdAllman](#genericfunctionsopeningfunctionbracebsdallman)
-    * [Generic.Functions.OpeningFunctionBraceKernighanRitchie](#genericfunctionsopeningfunctionbracekernighanritchie)
-    * [Generic.Metrics.CyclomaticComplexity](#genericmetricscyclomaticcomplexity)
-    * [Generic.Metrics.NestingLevel](#genericmetricsnestinglevel)
-    * [Generic.NamingConventions.CamelCapsFunctionName](#genericnamingconventionscamelcapsfunctionname)
-    * [Generic.PHP.ForbiddenFunctions](#genericphpforbiddenfunctions)
-    * [Generic.PHP.NoSilencedErrors](#genericphpnosilencederrors)
-    * [Generic.Strings.UnnecessaryStringConcat](#genericstringsunnecessarystringconcat)
-    * [Generic.WhiteSpace.ArbitraryParenthesesSpacing](#genericwhitespacearbitraryparenthesesspacing)
-    * [Generic.WhiteSpace.ScopeIndent](#genericwhitespacescopeindent)
-    * [Generic.WhiteSpace.SpreadOperatorSpacingAfter](#genericwhitespacespreadoperatorspacingafter)
-* [PEAR Sniffs](#pear-sniffs)
-    * [PEAR.Commenting.FunctionComment](#pearcommentingfunctioncomment)
-    * [PEAR.ControlStructures.ControlSignature](#pearcontrolstructurescontrolsignature)
-    * [PEAR.ControlStructures.MultiLineCondition](#pearcontrolstructuresmultilinecondition)
-    * [PEAR.Formatting.MultiLineAssignment](#pearformattingmultilineassignment)
-    * [PEAR.Functions.FunctionCallSignature](#pearfunctionsfunctioncallsignature)
-    * [PEAR.Functions.FunctionDeclaration](#pearfunctionsfunctiondeclaration)
-    * [PEAR.WhiteSpace.ObjectOperatorIndent](#pearwhitespaceobjectoperatorindent)
-    * [PEAR.WhiteSpace.ScopeClosingBrace](#pearwhitespacescopeclosingbrace)
-    * [PEAR.WhiteSpace.ScopeIndent](#pearwhitespacescopeindent)
-* [PSR2 Sniffs](#psr2-sniffs)
-    * [PSR2.Classes.ClassDeclaration](#psr2classesclassdeclaration)
-    * [PSR2.ControlStructures.ControlStructureSpacing](#psr2controlstructurescontrolstructurespacing)
-    * [PSR2.ControlStructures.SwitchDeclaration](#psr2controlstructuresswitchdeclaration)
-    * [PSR2.Methods.FunctionCallSignature](#psr2methodsfunctioncallsignature)
-* [PSR12 Sniffs](#psr12-sniffs)
-    * [PSR12.Classes.AnonClassDeclaration](#psr12classesanonclassdeclaration)
-    * [PSR12.ControlStructures.BooleanOperatorPlacement](#psr12controlstructuresbooleanoperatorplacement)
-    * [PSR12.ControlStructures.ControlStructureSpacing](#psr12controlstructurescontrolstructurespacing)
-    * [PSR12.Namespaces.CompoundNamespaceDepth](#psr12namespacescompoundnamespacedepth)
-    * [PSR12.Operators.OperatorSpacing](#psr12operatorsoperatorspacing)
-* [Squiz Sniffs](#squiz-sniffs)
-    * [Squiz.Classes.ClassDeclaration](#squizclassesclassdeclaration)
-    * [Squiz.Commenting.FunctionComment](#squizcommentingfunctioncomment)
-    * [Squiz.Commenting.LongConditionClosingComment](#squizcommentinglongconditionclosingcomment)
-    * [Squiz.ControlStructures.ControlSignature](#squizcontrolstructurescontrolsignature)
-    * [Squiz.ControlStructures.ForEachLoopDeclaration](#squizcontrolstructuresforeachloopdeclaration)
-    * [Squiz.ControlStructures.ForLoopDeclaration](#squizcontrolstructuresforloopdeclaration)
-    * [Squiz.ControlStructures.SwitchDeclaration](#squizcontrolstructuresswitchdeclaration)
-    * [Squiz.CSS.ForbiddenStyles](#squizcssforbiddenstyles)
-    * [Squiz.CSS.Indentation](#squizcssindentation)
-    * [Squiz.Functions.FunctionDeclaration](#squizfunctionsfunctiondeclaration)
-    * [Squiz.Functions.FunctionDeclarationArgumentSpacing](#squizfunctionsfunctiondeclarationargumentspacing)
-    * [Squiz.PHP.CommentedOutCode](#squizphpcommentedoutcode)
-    * [Squiz.PHP.DiscouragedFunctions](#squizphpdiscouragedfunctions)
-    * [Squiz.PHP.ForbiddenFunctions](#squizphpforbiddenfunctions)
-    * [Squiz.Strings.ConcatenationSpacing](#squizstringsconcatenationspacing)
-    * [Squiz.WhiteSpace.FunctionSpacing](#squizwhitespacefunctionspacing)
-    * [Squiz.WhiteSpace.MemberVarSpacing](#squizwhitespacemembervarspacing)
-    * [Squiz.WhiteSpace.ObjectOperatorSpacing](#squizwhitespaceobjectoperatorspacing)
-    * [Squiz.WhiteSpace.OperatorSpacing](#squizwhitespaceoperatorspacing)
-    * [Squiz.WhiteSpace.SuperfluousWhitespace](#squizwhitespacesuperfluouswhitespace)
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Generic Sniffs](#generic-sniffs)
+  - [Generic.Arrays.ArrayIndent](#genericarraysarrayindent)
+  - [Generic.CodeAnalysis.UnusedFunctionParameter](#genericcodeanalysisunusedfunctionparameter)
+  - [Generic.ControlStructures.InlineControlStructure](#genericcontrolstructuresinlinecontrolstructure)
+  - [Generic.Debug.ClosureLinter](#genericdebugclosurelinter)
+  - [Generic.Debug.ESLint](#genericdebugeslint)
+  - [Generic.Files.LineEndings](#genericfileslineendings)
+  - [Generic.Files.LineLength](#genericfileslinelength)
+  - [Generic.Formatting.MultipleStatementAlignment](#genericformattingmultiplestatementalignment)
+  - [Generic.Formatting.SpaceAfterCast](#genericformattingspaceaftercast)
+  - [Generic.Formatting.SpaceAfterNot](#genericformattingspaceafternot)
+  - [Generic.Functions.OpeningFunctionBraceBsdAllman](#genericfunctionsopeningfunctionbracebsdallman)
+  - [Generic.Functions.OpeningFunctionBraceKernighanRitchie](#genericfunctionsopeningfunctionbracekernighanritchie)
+  - [Generic.Metrics.CyclomaticComplexity](#genericmetricscyclomaticcomplexity)
+  - [Generic.Metrics.NestingLevel](#genericmetricsnestinglevel)
+  - [Generic.NamingConventions.CamelCapsFunctionName](#genericnamingconventionscamelcapsfunctionname)
+  - [Generic.PHP.ForbiddenFunctions](#genericphpforbiddenfunctions)
+  - [Generic.PHP.NoSilencedErrors](#genericphpnosilencederrors)
+  - [Generic.Strings.UnnecessaryStringConcat](#genericstringsunnecessarystringconcat)
+  - [Generic.WhiteSpace.ArbitraryParenthesesSpacing](#genericwhitespacearbitraryparenthesesspacing)
+  - [Generic.WhiteSpace.ScopeIndent](#genericwhitespacescopeindent)
+  - [Generic.WhiteSpace.SpreadOperatorSpacingAfter](#genericwhitespacespreadoperatorspacingafter)
+- [PEAR Sniffs](#pear-sniffs)
+  - [PEAR.Commenting.FunctionComment](#pearcommentingfunctioncomment)
+  - [PEAR.ControlStructures.ControlSignature](#pearcontrolstructurescontrolsignature)
+  - [PEAR.ControlStructures.MultiLineCondition](#pearcontrolstructuresmultilinecondition)
+  - [PEAR.Formatting.MultiLineAssignment](#pearformattingmultilineassignment)
+  - [PEAR.Functions.FunctionCallSignature](#pearfunctionsfunctioncallsignature)
+  - [PEAR.Functions.FunctionDeclaration](#pearfunctionsfunctiondeclaration)
+  - [PEAR.WhiteSpace.ObjectOperatorIndent](#pearwhitespaceobjectoperatorindent)
+  - [PEAR.WhiteSpace.ScopeClosingBrace](#pearwhitespacescopeclosingbrace)
+  - [PEAR.WhiteSpace.ScopeIndent](#pearwhitespacescopeindent)
+- [PSR2 Sniffs](#psr2-sniffs)
+  - [PSR2.Classes.ClassDeclaration](#psr2classesclassdeclaration)
+  - [PSR2.ControlStructures.ControlStructureSpacing](#psr2controlstructurescontrolstructurespacing)
+  - [PSR2.ControlStructures.SwitchDeclaration](#psr2controlstructuresswitchdeclaration)
+  - [PSR2.Methods.FunctionCallSignature](#psr2methodsfunctioncallsignature)
+- [PSR12 Sniffs](#psr12-sniffs)
+  - [PSR12.Classes.AnonClassDeclaration](#psr12classesanonclassdeclaration)
+  - [PSR12.ControlStructures.BooleanOperatorPlacement](#psr12controlstructuresbooleanoperatorplacement)
+  - [PSR12.ControlStructures.ControlStructureSpacing](#psr12controlstructurescontrolstructurespacing)
+  - [PSR12.Namespaces.CompoundNamespaceDepth](#psr12namespacescompoundnamespacedepth)
+  - [PSR12.Operators.OperatorSpacing](#psr12operatorsoperatorspacing)
+- [Squiz Sniffs](#squiz-sniffs)
+  - [Squiz.Classes.ClassDeclaration](#squizclassesclassdeclaration)
+  - [Squiz.Commenting.FunctionComment](#squizcommentingfunctioncomment)
+  - [Squiz.Commenting.LongConditionClosingComment](#squizcommentinglongconditionclosingcomment)
+  - [Squiz.ControlStructures.ControlSignature](#squizcontrolstructurescontrolsignature)
+  - [Squiz.ControlStructures.ForEachLoopDeclaration](#squizcontrolstructuresforeachloopdeclaration)
+  - [Squiz.ControlStructures.ForLoopDeclaration](#squizcontrolstructuresforloopdeclaration)
+  - [Squiz.ControlStructures.SwitchDeclaration](#squizcontrolstructuresswitchdeclaration)
+  - [Squiz.CSS.ForbiddenStyles](#squizcssforbiddenstyles)
+  - [Squiz.CSS.Indentation](#squizcssindentation)
+  - [Squiz.Functions.FunctionDeclaration](#squizfunctionsfunctiondeclaration)
+  - [Squiz.Functions.FunctionDeclarationArgumentSpacing](#squizfunctionsfunctiondeclarationargumentspacing)
+  - [Squiz.PHP.CommentedOutCode](#squizphpcommentedoutcode)
+  - [Squiz.PHP.DiscouragedFunctions](#squizphpdiscouragedfunctions)
+  - [Squiz.PHP.ForbiddenFunctions](#squizphpforbiddenfunctions)
+  - [Squiz.Strings.ConcatenationSpacing](#squizstringsconcatenationspacing)
+  - [Squiz.WhiteSpace.FunctionSpacing](#squizwhitespacefunctionspacing)
+  - [Squiz.WhiteSpace.MemberVarSpacing](#squizwhitespacemembervarspacing)
+  - [Squiz.WhiteSpace.ObjectOperatorSpacing](#squizwhitespaceobjectoperatorspacing)
+  - [Squiz.WhiteSpace.OperatorSpacing](#squizwhitespaceoperatorspacing)
+  - [Squiz.WhiteSpace.SuperfluousWhitespace](#squizwhitespacesuperfluouswhitespace)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ***
 
@@ -109,7 +114,7 @@ This sniff ensures that parameters passed to a function are used within that fun
 ```php
 public function execute(InputInterface $input, OutputInterface $output): int
 {
-    $output->writeln('Hello World!');
+    $output->writeLine('Hello World!');
 }
 ```
 
@@ -979,7 +984,7 @@ $rootNode
         ->end()
     ->end();
 ```
-If you want to allow mutli-level indenting, set the `multilevel` property to `true`. This will allow each line to be indented 1 more or 1 less level than the previous line, while still ensuring that all lines are indented at least once.
+If you want to allow multi-level indenting, set the `multilevel` property to `true`. This will allow each line to be indented 1 more or 1 less level than the previous line, while still ensuring that all lines are indented at least once.
 
 ```xml
 <rule ref="PEAR.WhiteSpace.ObjectOperatorIndent">
