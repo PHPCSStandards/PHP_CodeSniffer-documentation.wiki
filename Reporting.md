@@ -268,7 +268,8 @@ PHP_CodeSniffer can output an XML report similar to the one produced by Checksty
 
 ```bash
 $ phpcs --report=checkstyle /path/to/code
-
+```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <checkstyle version="x.x.x">
 <file name="/path/to/code/classA.php">
@@ -290,7 +291,8 @@ PHP_CodeSniffer can output a CSV report to allow you to parse the output and use
 
 ```bash
 $ phpcs --report=csv /path/to/code
-
+```
+```csv
 File,Line,Column,Type,Message,Source,Severity,Fixable
 "/path/to/code/classA.php",2,1,error,"Missing file doc comment",PEAR.Commenting.FileComment.Missing,5,0
 "/path/to/code/classA.php",4,12,error,"TRUE, FALSE and NULL must be lowercase; expected \"false\" but found \"FALSE\"",Generic.PHP.LowerCaseConstant.Found,5,1
@@ -314,7 +316,8 @@ PHP_CodeSniffer can output a diff file that can be applied using the `patch` com
 
 ```bash
 $ phpcs --report=diff /path/to/code
-
+```
+```diff
 --- /path/to/code/file.php
 +++ PHP_CodeSniffer
 @@ -1,8 +1,8 @@
@@ -363,7 +366,7 @@ To use PHP_CodeSniffer with Emacs, make sure you have installed PHP mode for Ema
 ```emacs
 (require 'compile)
 (defun my-php-hook-function ()
- (set (make-local-variable 'compile-command) (format "phpcs --report=emacs --standard=PSR12 %s" (buffer-file-name))))
+ (set (make-local-variable 'compile-command) (format "phpcs --report=emacs --standard=PEAR %s" (buffer-file-name))))
 (add-hook 'php-mode-hook 'my-php-hook-function)
 ```
 
@@ -380,19 +383,21 @@ PHP_CodeSniffer can make use of the `git blame` command to try and determine who
 $ phpcs --report=gitblame /path/to/code
 
 PHP CODE SNIFFER GIT BLAME SUMMARY
---------------------------------------------------------------------------------
-AUTHOR                                                              COUNT (%)
---------------------------------------------------------------------------------
-jsmith                                                              51 (40.8)
-jblogs                                                              44 (30)
-pdeveloper                                                          43 (10.33)
-jscript                                                             27 (19.84)
---------------------------------------------------------------------------------
-A TOTAL OF 165 SNIFF VIOLATION(S) WERE COMMITTED BY 4 AUTHOR(S)
---------------------------------------------------------------------------------
+----------------------------------------------------------------------
+AUTHOR                                    (Author %) (Overall %) COUNT
+----------------------------------------------------------------------
+jsmith                                        (2.25)     (61.11)    33
+jblogs                                        (2.48)     (29.63)    16
+pdeveloper                                    (0.78)      (5.56)     3
+jscript                                       (1.39)      (1.85)     1
+toogood                                       (3.33)      (1.85)     1
+----------------------------------------------------------------------
+A TOTAL OF 54 SNIFF VIOLATIONS WERE COMMITTED BY 5 AUTHORS
+----------------------------------------------------------------------
 ```
 
-Each author is listed with the number of violations they committed and the percentage of error lines to clean lines. The example report above shows that the developer `pdeveloper` has 43 violations but they only make up 10% of all code they have committed, while `jblogs` has 44 violations but they make up 30% of all their committed code. So these developers have about the same number of total violations, but `pdeveloper` seems to be doing a better job of conforming to the coding standard.
+Each author is listed with the number of violations they committed and the percentage of error lines to clean lines. The example report above shows that the developer `jscript` has 1 violation but they only make up 1.39% of all code they have committed, while `toogood` has 1 violation but they make up 3.33% of all their committed code. So these developers have about the same number of total violations, but `jscript` seems to be doing a better job of conforming to the coding standard.
+
 
 To show a breakdown of the types of violations each author is committing, use the `-s` command line argument.
 
@@ -401,18 +406,23 @@ $ phpcs -s --report=gitblame /path/to/code
 
 PHP CODE SNIFFER GIT BLAME SUMMARY
 --------------------------------------------------------------------------------
-AUTHOR   SOURCE                                                     COUNT (%)
+AUTHOR   SOURCE                                     (Author %) (Overall %) COUNT
 --------------------------------------------------------------------------------
-jsmith                                                              51 (40.8)
-         Squiz.Files.LineLength                                     47
-         PEAR.Functions.FunctionCallSignature                       4
-jblogs                                                              44 (30)
-         Squiz.Files.LineLength                                     40
-         Generic.CodeAnalysis.UnusedFunctionParameter               2
-         Squiz.CodeAnalysis.EmptyStatement                          1
-         Squiz.Formatting.MultipleStatementAlignment                1
+jsmith                                                  (2.25)     (61.11)    33
+         Generic.Files.LineLength.TooLong                                     22
+         PEAR.Functions.FunctionCallSignature                                  1
+jblogs                                                  (2.48)     (29.63)    16
+         Squiz.Formatting.MultipleStatementAlignment                          10
+         PSR12.Classes.ClosingBrace.StatementAfter                             4
+         Generic.Files.LineLength.TooLong                                      2
+pdeveloper                                              (0.78)      (5.56)     3
+         Generic.CodeAnalysis.UnusedFunctionParameter                          3
+jscript                                                 (1.39)      (1.85)     1
+         Squiz.CodeAnalysis.EmptyStatement                                     1
+toogood                                                 (3.33)      (1.85)     1
+         PSR12.Classes.ClosingBrace.StatementAfter                             1
 --------------------------------------------------------------------------------
-A TOTAL OF 95 SNIFF VIOLATION(S) WERE COMMITTED BY 2 AUTHOR(S)
+A TOTAL OF 54 SNIFF VIOLATIONS WERE COMMITTED BY 5 AUTHORS
 --------------------------------------------------------------------------------
 ```
 
@@ -422,17 +432,18 @@ To include authors with no violations, use the `-v` command line argument.
 $ phpcs -v --report=gitblame /path/to/code
 
 PHP CODE SNIFFER GIT BLAME SUMMARY
---------------------------------------------------------------------------------
-AUTHOR                                                              COUNT (%)
---------------------------------------------------------------------------------
-jsmith                                                              51 (40.8)
-jblogs                                                              44 (30)
-pdeveloper                                                          43 (10.33)
-jscript                                                             27 (19.84)
-toogood                                                             0 (0)
---------------------------------------------------------------------------------
-A TOTAL OF 165 SNIFF VIOLATION(S) WERE COMMITTED BY 5 AUTHOR(S)
---------------------------------------------------------------------------------
+----------------------------------------------------------------------
+AUTHOR                                    (Author %) (Overall %) COUNT
+----------------------------------------------------------------------
+jsmith                                        (2.25)     (61.11)    33
+jblogs                                        (2.48)     (29.63)    16
+pdeveloper                                    (0.78)      (5.56)     3
+jscript                                       (1.39)      (1.85)     1
+toogood                                       (3.33)      (1.85)     1
+mrsperfect                                       (0)         (0)     0
+----------------------------------------------------------------------
+A TOTAL OF 54 SNIFF VIOLATIONS WERE COMMITTED BY 6 AUTHORS
+----------------------------------------------------------------------
 ```
 
 > [!IMPORTANT]
@@ -443,11 +454,12 @@ A TOTAL OF 165 SNIFF VIOLATION(S) WERE COMMITTED BY 5 AUTHOR(S)
 
 ## Printing a JSON Report
 
-PHP_CodeSniffer can output an JSON report to allow you to parse the output and use the results in your own scripts. To print a JSON report, use the `--report=json` command line argument. The output will look like this:
+PHP_CodeSniffer can output a JSON report to allow you to parse the output and use the results in your own scripts. To print a JSON report, use the `--report=json` command line argument. The output will look like this:
 
 ```bash
 $ phpcs --report=json /path/to/code
-
+```
+```json
 {
   "totals": {
     "errors": 4,
@@ -526,7 +538,8 @@ PHP_CodeSniffer can output an XML report similar to the one produced by JUnit, a
 
 ```bash
 $ phpcs --report=junit /path/to/code
-
+```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites name="PHP_CodeSniffer x.x.x" tests="6" failures="5">
 <testsuite name="/path/to/code/classA.php" tests="5" failures="5">
@@ -618,7 +631,8 @@ PHP_CodeSniffer can output an XML report to allow you to parse the output and us
 
 ```bash
 $ phpcs --report=xml /path/to/code
-
+```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <phpcs version="x.x.x">
 <file name="/path/to/code/classA.php" errors="4" warnings="1" fixable="3">
