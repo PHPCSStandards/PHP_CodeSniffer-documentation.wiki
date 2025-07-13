@@ -129,7 +129,7 @@ Miscellaneous Options:
 ```
 
 > [!NOTE]
-> The `--standard` command line argument is optional, even if you have more than one coding standard installed. If no coding standard is specified, PHP_CodeSniffer will default to checking against the _PEAR_ coding standard, or the standard you have set as the default. [View instructions for setting the default coding standard](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Configuration-Options#setting-the-default-coding-standard).
+> The `--standard` command line argument is optional, even if you have more than one coding standard installed. If no coding standard is specified, PHP_CodeSniffer will default to checking against the _PSR12_ coding standard, or the standard you have set as the default. [View instructions for setting the default coding standard](https://github.com/PHPCSStandards/PHP_CodeSniffer/wiki/Configuration-Options#setting-the-default-coding-standard).
 
 <p align="right"><a href="#table-of-contents">back to top</a></p>
 
@@ -263,7 +263,7 @@ With verbose output enabled, PHP_CodeSniffer will print the file that it is chec
 ```bash
 $ phpcs /path/to/code/CodeSniffer -v
 
-Registering sniffs in PEAR standard... DONE (28 sniffs registered)
+Registering sniffs in PSR12 standard... DONE (60 sniffs registered)
 Creating file list... DONE (158 files in queue)
 Changing into directory src/Standards/Generic/Sniffs/Arrays
 Processing ArrayIndentSniff.php [1409 tokens in 193 lines]... DONE in 39ms (4 errors, 20 warnings)
@@ -282,10 +282,10 @@ Processing OpeningBraceSameLineSniff.php [936 tokens in 123 lines]... DONE in 26
 
 PHP_CodeSniffer can have multiple coding standards installed to allow a single installation to be used with multiple projects. When checking PHP code, PHP_CodeSniffer can be told which coding standard to use. This is done using the `--standard` command line argument.
 
-The example below checks the `myfile.inc` file for violations against the _PEAR_ coding standard (installed by default).
+The example below checks the `myfile.inc` file for violations against the _PSR12_ coding standard (installed by default).
 
 ```bash
-$ phpcs --standard=PEAR /path/to/code/myfile.inc
+$ phpcs --standard=PSR12 /path/to/code/myfile.inc
 ```
 
 You can also tell PHP_CodeSniffer to use an external standard by specifying the full path to the standard's root directory on the command line. An external standard is one that is stored outside of PHP_CodeSniffer's `Standards` directory.
@@ -297,7 +297,7 @@ $ phpcs --standard=/path/to/MyStandard /path/to/code/myfile.inc
 Multiple coding standards can be checked at the same time by passing a list of comma separated standards on the command line. A mix of external and installed coding standards can be passed if required.
 
 ```bash
-$ phpcs --standard=PEAR,Squiz,/path/to/MyStandard /path/to/code/myfile.inc
+$ phpcs --standard=PSR12,Squiz,/path/to/MyStandard /path/to/code/myfile.inc
 ```
 
 <p align="right"><a href="#table-of-contents">back to top</a></p>

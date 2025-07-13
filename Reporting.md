@@ -363,7 +363,7 @@ To use PHP_CodeSniffer with Emacs, make sure you have installed PHP mode for Ema
 ```emacs
 (require 'compile)
 (defun my-php-hook-function ()
- (set (make-local-variable 'compile-command) (format "phpcs --report=emacs --standard=PEAR %s" (buffer-file-name))))
+ (set (make-local-variable 'compile-command) (format "phpcs --report=emacs --standard=PSR12 %s" (buffer-file-name))))
 (add-hook 'php-mode-hook 'my-php-hook-function)
 ```
 

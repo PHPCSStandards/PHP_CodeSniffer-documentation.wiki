@@ -354,7 +354,7 @@ To view the currently set configuration options, use the `--config-show` command
 $ phpcs --config-show
 Array
 (
-    [default_standard] => PEAR
+    [default_standard] => PSR12
     [report_width] => 150
 )
 ```
@@ -482,7 +482,7 @@ if ($condition) {
 ?>
 ```
 
-<!-- Regenerate using "phpcs ./build/wiki-code-samples/annotated-ruleset-debug-output.php -vvv --standard=PEAR" -->
+<!-- Regenerate using "phpcs ./build/wiki-code-samples/annotated-ruleset/debug-output.php -vvv --standard=PEAR" -->
 The token processing output is:
 ```text
     *** START TOKEN PROCESSING ***
