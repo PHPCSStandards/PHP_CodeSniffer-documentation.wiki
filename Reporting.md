@@ -56,7 +56,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 -----------------------------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -78,7 +78,7 @@ A TOTAL OF 11 ERRORS AND 3 WARNINGS WERE FOUND IN 3 FILES
 PHPCBF CAN FIX 2 OF THESE SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------
 
-Time: 26ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -115,7 +115,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------------------------------------
 
-Time: 23ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -184,7 +184,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 ----------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -217,7 +217,7 @@ Line length:
 PHP short open tag used: no [2/2, 100%]
 
 ----------------------------------------------------------------------
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -289,7 +289,7 @@ LINE 13: ERROR   [x] TRUE, FALSE and NULL must be lowercase; expected "false" bu
 --------------------------------------------------------------------------------------------------------------------------------------------------
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 --------------------------------------------------------------------------------------------------------------------------------------------------
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
