@@ -5,7 +5,7 @@ Submit a PR to that repository updating the relevant file in the /wiki/ subdirec
 -->
 
 PHP_CodeSniffer 4.x requires PHP 7.2.0 or greater.  
-Prior to PHP_CodeSniffer 4.0.0, the minimum PHP requirement was 5.4.0.
+_Prior to PHP_CodeSniffer 4.0.0, the minimum PHP requirement was 5.4.0._
 
 Additionally, PHP_CodeSniffer requires the following PHP extensions to be enabled:
 - Tokenizer: used by the core tokenizer to process PHP files
