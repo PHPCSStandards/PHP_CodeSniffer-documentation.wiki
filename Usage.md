@@ -228,7 +228,7 @@ A TOTAL OF 11 ERRORS AND 3 WARNINGS WERE FOUND IN 3 FILES
 PHPCBF CAN FIX 2 OF THESE SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------
 
-Time: 23ms; Memory: 6MB
+Time: 22ms; Memory: 6MB
 
 ```
 
