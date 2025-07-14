@@ -115,7 +115,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------------------------------------
 
-Time: 23ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -154,7 +154,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 --------------------------------------------------------------------------
 
-Time: 20ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -184,7 +184,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 ----------------------------------------------------------------------
 
-Time: 20ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
