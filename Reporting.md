@@ -78,7 +78,7 @@ A TOTAL OF 11 ERRORS AND 3 WARNINGS WERE FOUND IN 3 FILES
 PHPCBF CAN FIX 2 OF THESE SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------
 
-Time: 22ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -115,7 +115,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -154,7 +154,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 --------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -184,7 +184,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 ----------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -199,26 +199,40 @@ PHP_CodeSniffer can output an information report to show you how your code is wr
 $ phpcs --report=info /path/to/code
 
 PHP CODE SNIFFER INFORMATION REPORT
-----------------------------------------------------------------------
-Control structure defined inline: no [4/4, 100%]
+--------------------------------------------------------------------------------
+Class has doc comment: yes [10/10, 100%]
 
-EOL char: \n [2/2, 100%]
+Class opening brace placement: new line [10/10, 100%]
 
-File has doc comment: no [2/2, 100%]
+Constant name case: upper [81/81, 100%]
 
-Line indent: spaces [1/1, 100%]
+Control structure defined inline: no [863/863, 100%]
 
-Line length:
-	80 or less =>  9 ( 90.00%)
-	121-150    =>  1 ( 10.00%)
-	---------------------------
-	total      => 10 (100.00%)
+EOL char: \n [10/10, 100%]
 
-PHP short open tag used: no [2/2, 100%]
+File has doc comment: yes [10/10, 100%]
 
-----------------------------------------------------------------------
-Time: 28ms; Memory: 6MB
+Function has doc comment: yes [130/130, 100%]
 
+Function opening brace placement: new line [111/111, 100%]
+
+Inline comment style: // ... [585/594, 98.48%]
+    /* ... */ => 9 (1.52%)
+
+Line indent: spaces [5099/5099, 100%]
+
+Line length: 80 or less [6723/7134, 94.24%]
+    81-120 => 397 (5.56%)
+    121-150 => 10 (0.14%)
+    151 or more => 4 (0.06%)
+
+PHP constant case: lower [684/684, 100%]
+
+PHP short open tag used: no [10/10, 100%]
+
+Private method prefixed with underscore: yes [11/11, 100%]
+
+--------------------------------------------------------------------------------
 ```
 
 When more than one variation is found for a particular coding convention, the most common variation is printed on the first line and the other variations that were found are indented on subsequent lines. Each convention is followed by a number and each variation followed by a percentage, indicating the number of times the convention was checked and the percentage of code using each variation.
@@ -289,7 +303,7 @@ LINE 13: ERROR   [x] TRUE, FALSE and NULL must be lowercase; expected "false" bu
 --------------------------------------------------------------------------------------------------------------------------------------------------
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 --------------------------------------------------------------------------------------------------------------------------------------------------
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
