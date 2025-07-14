@@ -48,7 +48,7 @@ $ phpcs --extensions=php,inc,lib /path/to/code
 ```
 
 > [!NOTE]
-> Prior to PHP_CodeSniffer 4.0.0, `.css` and `.js` files were also scanned by default, though only a limited number of sniffs included support for scanning JS and CSS files.
+> Prior to PHP_CodeSniffer 4.0.0, `.css` and `.js` files were also scanned by default, though only a limited number of sniffs included support for scanning JS and CSS files.  
 > Support for CSS and JavaScript file scanning was removed in PHP_CodeSniffer 4.0.0.
 
 <p align="right"><a href="#table-of-contents">back to top</a></p>
