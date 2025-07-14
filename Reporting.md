@@ -115,7 +115,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -154,7 +154,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 --------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 20ms; Memory: 6MB
 
 ```
 
@@ -783,21 +783,28 @@ To run PHP_CodeSniffer interactively, use the `-a` command line argument.
 ```bash
 $ phpcs -a /path/to/code
 
-FILE: /path/to/code/fileA.php
-----------------------------------------------------------------------------------------------------
-FOUND 6 ERRORS AND 1 WARNING AFFECTING 4 LINES
-----------------------------------------------------------------------------------------------------
-  1 | ERROR   | [x] Header blocks must be separated by a single blank line
- 10 | ERROR   | [x] Expected 0 spaces after opening parenthesis; 1 found
- 10 | ERROR   | [x] PHP parameter type declarations must be lowercase; expected "string" but found
-    |         |     "String"
- 10 | ERROR   | [x] Expected 1 space between type hint and argument "$param"; 2 found
- 12 | WARNING | [ ] Line exceeds 120 characters; contains 136 characters
+
+FILE: path/to/code/fileA.php
+-----------------------------------------------------------------------------------------------
+FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
+-----------------------------------------------------------------------------------------------
+  4 | WARNING | [ ] PHP version not specified
+  4 | ERROR   | [ ] Missing @category tag in file comment
+  4 | ERROR   | [ ] Missing @package tag in file comment
+  4 | ERROR   | [ ] Missing @author tag in file comment
+  4 | ERROR   | [ ] Missing @license tag in file comment
+  4 | ERROR   | [ ] Missing @link tag in file comment
+  8 | ERROR   | [ ] Missing doc comment for class Bar
+ 10 | ERROR   | [ ] Missing doc comment for function baz()
+ 12 | WARNING | [ ] Line exceeds 85 characters; contains 136 characters
  13 | ERROR   | [x] Line indented incorrectly; expected at least 8 spaces, found 4
  13 | ERROR   | [x] TRUE, FALSE and NULL must be lowercase; expected "false" but found "FALSE"
-----------------------------------------------------------------------------------------------------
-PHPCBF CAN FIX THE 6 MARKED SNIFF VIOLATIONS AUTOMATICALLY
-----------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
+PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
+-----------------------------------------------------------------------------------------------
+
+Time: 20ms; Memory: 6MB
+
 
 <ENTER> to recheck, [s] to skip or [q] to quit :
 ```
