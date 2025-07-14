@@ -41,7 +41,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 -----------------------------------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 22ms; Memory: 6MB
 
 ```
 

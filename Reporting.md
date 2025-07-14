@@ -78,7 +78,7 @@ A TOTAL OF 11 ERRORS AND 3 WARNINGS WERE FOUND IN 3 FILES
 PHPCBF CAN FIX 2 OF THESE SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------
 
-Time: 21ms; Memory: 6MB
+Time: 22ms; Memory: 6MB
 
 ```
 
@@ -115,7 +115,7 @@ FOUND 9 ERRORS AND 2 WARNINGS AFFECTING 5 LINES
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 ----------------------------------------------------------------------------------------------------
 
-Time: 20ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -184,7 +184,7 @@ A TOTAL OF 11 SNIFF VIOLATIONS WERE FOUND IN 11 SOURCES
 PHPCBF CAN FIX THE 2 MARKED SOURCES AUTOMATICALLY (2 VIOLATIONS IN TOTAL)
 ----------------------------------------------------------------------
 
-Time: 20ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -303,7 +303,7 @@ LINE 13: ERROR   [x] TRUE, FALSE and NULL must be lowercase; expected "false" bu
 --------------------------------------------------------------------------------------------------------------------------------------------------
 PHPCBF CAN FIX THE 2 MARKED SNIFF VIOLATIONS AUTOMATICALLY
 --------------------------------------------------------------------------------------------------------------------------------------------------
-Time: 20ms; Memory: 6MB
+Time: 21ms; Memory: 6MB
 
 ```
 
@@ -377,10 +377,26 @@ File,Line,Column,Type,Message,Source,Severity,Fixable
 
 PHP_CodeSniffer can output a diff file that can be applied using the `patch` command. The suggested changes will fix some of the sniff violations that are present in the source code. To print a diff report, use the `--report=diff` command line argument. The output will look like this:
 
+<!--
+Regenerate the below output snippet by running the following command:
+$ phpcs --parallel=1 --no-cache --no-colors --report-width=100 --report=diff --basepath=build/wiki-code-samples build/wiki-code-samples/path/to/code/fileB.php
+-->
 ```bash
 $ phpcs --report=diff /path/to/code
 ```
 ```diff
+--- build\wiki-code-samples\path\to\code\fileB.php
++++ PHP_CodeSniffer
+@@ -1,7 +1,7 @@
+ <?php
+
+-NAMESPACE Foo;
++namespace Foo;
+
+ if ($foo) {
+-} else if ($bar) {
++} elseif ($bar) {
+ }
 ```
 
 Diff reports are more straight-forward to use when output to a file. They can then be applied using the `patch` command:
@@ -403,6 +419,7 @@ PHP_CodeSniffer can output a report in a format the compiler built into the GNU 
 
 ```bash
 $ phpcs --report=emacs /path/to/code
+
 path/to/code/fileA.php:4:2: warning - PHP version not specified
 path/to/code/fileA.php:4:2: error - Missing @category tag in file comment
 path/to/code/fileA.php:4:2: error - Missing @package tag in file comment
